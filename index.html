@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Esteban Gil | Diseñador Gráfico & Productor Musical</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #0a0a1a;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(108, 99, 255, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(76, 0, 255, 0.1), transparent 25%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #6C63FF, #4A43C9);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #6C63FF, #4A43C9);
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #6C63FF;
+            color: #6C63FF;
+            margin-left: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: #6C63FF;
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        
+        .scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            position: absolute;
+            left: 5%;
+            background: linear-gradient(45deg, #6C63FF, #4A43C9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav {
+            position: absolute;
+            right: 5%;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #aaa;
+            font-weight: 500;
+            margin-left: 30px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: white;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6C63FF, #4A43C9);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(108, 99, 255, 0.1), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(76, 0, 255, 0.1), transparent 40%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(45deg, #6C63FF, #4A43C9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 40px;
+            color: #aaa;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+        
+        .hero-buttons {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.9rem;
+            color: #6C63FF;
+            animation: bounce 2s infinite;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.2s, bounce 2s infinite 2s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: #aaa;
+            line-height: 1.8;
+        }
+        
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .skill-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, background 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px);
+            background: rgba(108, 99, 255, 0.1);
+            border-color: rgba(108, 99, 255, 0.4);
+        }
+        
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #6C63FF;
+            font-size: 1.2rem;
+        }
+        
+        .skill-item span {
+            color: #ddd;
+            font-weight: 500;
+        }
+        
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .img-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .img-frame:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(76, 0, 255, 0.3);
+        }
+        
+        .profile-img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .img-frame::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(108, 99, 255, 0.1) 0%, transparent 50%);
+            transform: rotate(30deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #aaa;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(45deg, #6C63FF, #4A43C9);
+            color: white;
+            border-color: #6C63FF;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .portfolio-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-bg {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .portfolio-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        
+        .portfolio-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Modal de portafolio */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: #0a0a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .modal-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .modal-text {
+            padding: 30px;
+        }
+        
+        .modal-text h2 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .modal-text p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-card {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 99, 255, 0.4);
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: #6C63FF;
+            font-size: 1.5rem;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .contact-card p {
+            color: #aaa;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ddd;
+        }
+        
+        .contact-form .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .contact-form .form-control:focus {
+            outline: none;
+            border-color: #6C63FF;
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.4);
+            color: #eee;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(108, 99, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: #aaa;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+        
+        .social-link:hover {
+            background: linear-gradient(45deg, #6C63FF, #4A43C9);
+            color: white;
+            transform: translateY(-5px);
+            border-color: #6C63FF;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 20px;
+        }
+        
+        /* Animaciones */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Efecto de transición entre secciones */
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: #0a0a1a;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            nav ul li a {
+                font-size: 1.5rem;
+                margin-left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .skills {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">JEG<span>.</span></a>
+        <button class="menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#about">Sobre Mí</a></li>
+                <li><a href="#portfolio">Portafolio</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero active">
+        <h1>Juan Esteban <span>Gil</span></h1>
+        <p>Diseñador gráfico profesional & Productor musical con 7 años de experiencia creando experiencias visuales y sonoras impactantes</p>
+        <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">Ver Trabajos</a>
+            <a href="#contact" class="btn btn-secondary">Contactar</a>
+        </div>
+        <div class="scroll-down">Desplazar para ver más</div>
+    </section>
+
+    <!-- About Section con imagen -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Sobre Mí</h2>
+            <p class="section-subtitle">Conoce más sobre mi trayectoria, habilidades y experiencia</p>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text animate-on-scroll">
+                    <h3>Creatividad Visual y Sonora</h3>
+                    <p>Soy Juan Esteban Gil, un apasionado creativo de 20 años con formación técnica en diseño gráfico y más de 7 años de experiencia en producción musical. Mi enfoque se basa en fusionar elementos visuales y auditivos para crear experiencias multisensoriales memorables.</p>
+                    <p>Como diseñador gráfico, me especializo en branding, diseño de interfaces y motion graphics. Como productor musical, he trabajado en diversos géneros como EDM, hip-hop y música ambiental para proyectos audiovisuales.</p>
+                    
+                    <div class="skills">
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-pen-nib"></i></div>
+                            <span>Branding & Identidad</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-play-circle"></i></div>
+                            <span>Motion Graphics</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-music"></i></div>
+                            <span>Producción Musical</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-sliders-h"></i></div>
+                            <span>Mezcla & Masterización</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image animate-on-scroll">
+                    <div class="img-frame">
+                        <img src="img/2.jpg" 
+                             alt="Juan Esteban Gil - Diseñador Gráfico y Productor Musical" 
+                             class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section con modal -->
+    <section id="portfolio" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Mi Portafolio</h2>
+            <p class="section-subtitle">Explora mis proyectos destacados de diseño gráfico y producción musical</p>
+        </div>
+        <div class="container">
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Todo</button>
+                <button class="filter-btn" data-filter="design">Diseño</button>
+                <button class="filter-btn" data-filter="music">Música</button>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Design Projects -->
+                <div class="portfolio-item animate-on-scroll" data-category="design" data-title="Rebranding Corporativo" data-description="Desarrollo de identidad visual completa para una startup tecnológica, incluyendo logotipo, paleta de colores, tipografía y aplicaciones en diferentes soportes. El proyecto se centró en transmitir innovación y confianza.">
+                    <div class="portfolio-bg" style="background-image: url(img/juan\ pero\ con\ unos\ años\ mas\ portada.jpg)"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Diseño de Portadas</h3>
+                        <p>Identidad visual completa para canciones </p>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-on-scroll" data-category="design" data-title="Packaging Premium" data-description="Diseño de empaque para línea de productos gourmet premium. Se trabajó en la creación de una experiencia de unboxing memorable, utilizando materiales sostenibles y acabados de lujo que reflejan la calidad del producto.">
+                    <div class="portfolio-bg" style="background-image: url(img/bolsa\ cafe.png)"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Packaging Premium</h3>
+                        <p>Diseño de empaque para línea de productos gourmet</p>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-on-scroll" data-category="design" data-title="UI/UX App Móvil" data-description="Diseño de experiencia de usuario para aplicación fitness, enfocado en crear una interfaz intuitiva que motive a los usuarios a mantener sus rutinas de ejercicio. Se implementaron sistemas de seguimiento de progreso y gamificación.">
+                    <div class="portfolio-bg" style="background-image: url(img/poster\ lucky\ souls.jpg)"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Flyer Demostrativo Para Marcas De Ropa</h3>
+                        <p>Diseño innovador, fresco y urbano</p>
+                    </div>
+                </div>
+                
+                <!-- Music Projects -->
+                <div class="portfolio-item animate-on-scroll" data-category="music" data-title="Album 'Neblina'" data-description="Producción completa de álbum de música electrónica inspirado en paisajes montañosos. Trabajé en la composición, arreglos, mezcla y masterización de 10 tracks que forman un viaje sonoro a través de diferentes estados emocionales.">
+                    <div class="portfolio-bg" style="background-image: url(img/Hamburguesa\ 1.jpg)"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Flayer Publicitario</h3>
+                        <p>Creación de flayer llamativo para bar, comidas y bebidas</p>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-on-scroll" data-category="music" data-title="Banda Sonora Documental" data-description="Composición y producción musical para documental sobre la vida silvestre en los Andes colombianos. Creé paisajes sonoros que complementan visualmente la narrativa, utilizando instrumentos acústicos y sintetizadores para crear atmósferas únicas.">
+                    <div class="portfolio-bg" style="background-image: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80')"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Banda Sonora Documental</h3>
+                        <p>Composición y producción musical para documental</p>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-on-scroll" data-category="music" data-title="Jingle Publicitario" data-description="Creación de identidad sonora para marca deportiva internacional. Desarrollé un jingle principal y variaciones para diferentes campañas, optimizando el sonido para diferentes plataformas (TV, radio, redes sociales).">
+                    <div class="portfolio-bg" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80')"></div>
+                    <div class="portfolio-overlay">
+                        <h3>Jingle Publicitario</h3>
+                        <p>Creación de identidad sonora para marca deportiva</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Contacto</h2>
+            <p class="section-subtitle">¿Tienes un proyecto en mente? Hablemos sobre cómo puedo ayudarte</p>
+        </div>
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>juanestebangil57@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+57 305 318 2179</p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h3>Ubicación</h3>
+                            <p>Manizales, Colombia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form animate-on-scroll">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para portafolio -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <div class="modal-close">&times;</div>
+            <img id="modalImg" class="modal-img" src="" alt="Proyecto">
+            <div class="modal-text">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+            <a href="https://www.instagram.com/gil.exe___" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="https://open.spotify.com/intl-es/artist/5U1jw6yWenpan5UCgIYS9o?si=x-QH0_QcQvWTYZVCUAn6WA" class="social-link"><i class="fab fa-spotify"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p class="copyright">© 2023 Juan Esteban Gil. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            const header = document.getElementById('header');
+            const sections = document.querySelectorAll('.section');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const modal = document.getElementById('portfolioModal');
+            const modalImg = document.getElementById('modalImg');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalClose = document.querySelector('.modal-close');
+            
+            // Observador para animaciones al hacer scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Menú móvil
+            const menuBtn = document.querySelector('.menu-btn');
+            const navUl = document.querySelector('nav ul');
+            
+            menuBtn.addEventListener('click', () => {
+                navUl.classList.toggle('show');
+                menuBtn.innerHTML = navUl.classList.contains('show') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Filtros del portafolio
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover clase activa de todos los botones
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Agregar clase activa al botón clickeado
+                    btn.classList.add('active');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Formulario de contacto
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Te contactaré lo antes posible.');
+                contactForm.reset();
+            });
+            
+            // Smooth scrolling para enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    navUl.classList.remove('show');
+                    menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    // Desactivar todas las secciones
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Activar la sección objetivo
+                    targetElement.classList.add('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Galería modal para portafolio
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    modalTitle.textContent = this.getAttribute('data-title');
+                    modalDescription.textContent = this.getAttribute('data-description');
+                    
+                    // Obtener imagen de fondo
+                    const bg = this.querySelector('.portfolio-bg');
+                    const bgStyle = window.getComputedStyle(bg);
+                    const bgImage = bgStyle.getPropertyValue('background-image');
+                    modalImg.src = bgImage.replace(/url\(['"]?(.*?)['"]?\)/i, '$1');
+                    
+                    // Mostrar modal
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Cerrar modal
+            modalClose.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Header al hacer scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Activar sección visible
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const scrollPosition = window.scrollY + window.innerHeight / 2;
+                    
+                    if (scrollPosition > sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+            
+            // Activar sección inicial
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
